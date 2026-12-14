@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Student Performance Prediction System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+<header class="bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="h-11 w-11 rounded-xl bg-indigo-600 text-white grid place-items-center font-bold">AI</div>
+      <div><h1 class="font-bold text-slate-900">Student Performance</h1><p class="text-xs text-slate-500">Prediction System</p></div>
+    </div>
+    <nav class="flex gap-6 text-sm font-medium text-slate-500">
+      <a href="#dashboard" class="hover:text-indigo-600">Dashboard</a><a href="#prediction" class="hover:text-indigo-600">Prediction</a><a href="#about" class="hover:text-indigo-600">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-5 py-8">
+  <section id="dashboard" class="hero-panel rounded-3xl p-7 sm:p-11 text-white">
+    <p class="text-xs uppercase tracking-[.2em] text-indigo-200 font-semibold mb-4">MSc Artificial Intelligence Project</p>
+    <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight max-w-3xl">AI Student Performance <span class="text-indigo-200">Prediction System</span></h2>
+    <p class="mt-5 text-indigo-100 leading-7 max-w-2xl">A student-focused dashboard demonstrating how academic information can be analysed to estimate performance and identify where additional learning support may be useful.</p>
+    <a href="#prediction" class="inline-flex mt-7 rounded-xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 hover:bg-indigo-50">Try the prediction →</a>
+  </section>
+
+  <section class="mt-10">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
+      <div><p class="text-xs uppercase tracking-widest font-bold text-indigo-600">At a glance</p><h2 class="text-2xl font-extrabold mt-1">Performance overview</h2></div>
+      <span class="text-xs text-slate-500 bg-slate-100 rounded-full px-3 py-2">Illustrative sample data</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <article class="stat-card"><p class="text-sm text-slate-500">Total students</p><p class="text-3xl font-extrabold mt-3">250</p><p class="text-xs text-slate-400 mt-2">Example dataset</p></article>
+      <article class="stat-card"><p class="text-sm text-slate-500">Average attendance</p><p class="text-3xl font-extrabold mt-3">86%</p><p class="text-xs text-slate-400 mt-2">Across the sample</p></article>
+      <article class="stat-card"><p class="text-sm text-slate-500">Average study hours</p><p class="text-3xl font-extrabold mt-3">3.5 hrs</p><p class="text-xs text-slate-400 mt-2">Per day in this example</p></article>
+      <article class="stat-card"><p class="text-sm text-slate-500">Students at risk</p><p class="text-3xl font-extrabold mt-3">18</p><p class="text-xs text-slate-400 mt-2">Illustrative figure</p></article>
+    </div>
+  </section>
+
+  <section id="prediction" class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-10">
+    <div class="panel">
+      <p class="text-xs uppercase tracking-widest font-bold text-indigo-600">Student assessment</p>
+      <h2 class="text-2xl font-extrabold mt-2">Predict performance</h2>
+      <p class="text-sm text-slate-500 mt-2 mb-6">Enter sample student details to view a demonstration result.</p>
+      <form id="predictionForm" class="space-y-4">
+        <div><label for="studentName" class="form-label">Student name <span class="font-normal text-slate-400">(optional)</span></label><input id="studentName" class="form-input" type="text" placeholder="Enter student name"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label for="attendance" class="form-label">Attendance (%)</label><input id="attendance" class="form-input" type="number" min="0" max="100" value="85" required></div>
+          <div><label for="studyHours" class="form-label">Study hours per day</label><input id="studyHours" class="form-input" type="number" min="0" max="24" step=".5" value="3" required></div>
+          <div><label for="previousGrade" class="form-label">Previous grade (%)</label><input id="previousGrade" class="form-input" type="number" min="0" max="100" value="70" required></div>
+          <div><label for="assignments" class="form-label">Assignments completed (%)</label><input id="assignments" class="form-input" type="number" min="0" max="100" value="80" required></div>
+        </div>
+        <button class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-5" type="submit">Generate prediction →</button>
+        <p class="text-xs text-slate-400 leading-5">Demo only: this page uses an illustrative scoring rule, not a trained machine-learning model.</p>
+      </form>
+    </div>
+    <div class="panel" aria-live="polite">
+      <p class="text-xs uppercase tracking-widest font-bold text-indigo-600">Assessment output</p><h2 class="text-2xl font-extrabold mt-2">Prediction result</h2>
+      <div id="result" class="min-h-72 flex flex-col items-center justify-center text-center py-8">
+        <div class="h-14 w-14 rounded-2xl bg-indigo-50 text-indigo-600 grid place-items-center text-2xl">▤</div>
+        <h3 class="font-bold text-lg mt-5">Your result will appear here</h3>
+        <p class="text-sm text-slate-500 max-w-sm mt-2 leading-6">Complete the student information and select “Generate prediction” to see the demonstration outcome.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10">
+    <article class="info-card"><div class="feature-icon">⌕</div><h3 class="font-bold text-lg mt-4">Data processing</h3><p class="text-sm text-slate-500 leading-6 mt-2">Student information can be cleaned and prepared before analysis.</p></article>
+    <article class="info-card"><div class="feature-icon">◈</div><h3 class="font-bold text-lg mt-4">Machine learning</h3><p class="text-sm text-slate-500 leading-6 mt-2">Decision Tree, Random Forest and Regression models can be explored during development.</p></article>
+    <article class="info-card"><div class="feature-icon">↗</div><h3 class="font-bold text-lg mt-4">Early support</h3><p class="text-sm text-slate-500 leading-6 mt-2">Performance insights can help educators identify where extra academic support may be useful.</p></article>
+  </section>
+
+  <footer class="mt-12 border-t border-slate-200 py-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-400">
+    <p class="font-semibold text-slate-500">AI Student Performance Prediction System</p><p>Academic project demonstration · Sample data only</p>
+  </footer>
+</main>
+
+<script>
+const form = document.getElementById('predictionForm');
+const result = document.getElementById('result');
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = document.getElementById('studentName').value.trim() || 'Student';
+  const attendance = Number(document.getElementById('attendance').value);
+  const hours = Number(document.getElementById('studyHours').value);
+  const grade = Number(document.getElementById('previousGrade').value);
+  const assignments = Number(document.getElementById('assignments').value);
+  if ([attendance,hours,grade,assignments].some(v => !Number.isFinite(v)) || attendance<0 || attendance>100 || hours<0 || hours>24 || grade<0 || grade>100 || assignments<0 || assignments>100) {
+    result.innerHTML = '<p class="font-semibold text-amber-700">Please check your entries. Attendance, grades and assignments must be 0–100; study hours must be 0–24.</p>';
+    return;
+  }
+  // Illustrative weighted score for this front-end demonstration only.
+  const score = attendance*.25 + Math.min(hours/6*100,100)*.15 + grade*.35 + assignments*.25;
+  let status, message, badge;
+  if (score>=70) { status='Likely to pass'; message='The entered indicators suggest a positive performance trend. Continue the current study routine.'; badge='bg-emerald-100 text-emerald-700'; }
+  else if (score>=50) { status='Needs attention'; message='Additional study support and regular progress checks may be helpful.'; badge='bg-amber-100 text-amber-700'; }
+  else { status='At risk'; message='Early academic support and a focused improvement plan may be needed.'; badge='bg-rose-100 text-rose-700'; }
+  const safeName = name.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+  result.innerHTML = `<p class="text-sm text-slate-500 mb-3">Result for ${safeName}</p>
+    <div class="score-circle"><span class="text-3xl font-extrabold">${Math.round(score)}</span><span class="text-xs text-slate-500">/100</span></div>
+    <span class="rounded-full px-4 py-2 text-sm font-bold ${badge} mt-4">${status}</span>
+    <h3 class="font-bold text-lg mt-5">Estimated performance</h3>
+    <p class="text-sm text-slate-500 max-w-sm mt-2 leading-6">${message}</p>
+    <p class="text-xs text-slate-400 mt-4">Illustrative rule-based estimate, not a validated prediction.</p>`;
+});
+</script>
+</body>
+</html>
